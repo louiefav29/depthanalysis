@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Debt Depth Analysis</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Debt" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#000000" />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/png;base64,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"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAD7UlEQVR4nO2ZT2sbVxDAZ+attekS/E9Ezi1QCo4PMeRjGPoxCr0Um54M7rXfwO7Bpx7cXmIfegu9+NCLQwwllmPQIeSQXowdicSupP3z5k0PU6mKpEqLtbJksj+EYN/ODjP73sybeQuQk5OTk5OTk5OTk/O5gqmEEImoc8Q5JyLjMSlrEFM5OSmGGIeIIlIsFldXV9sjURQdHR055/Tu+I28KYiIiLOzs5VKRT5lZ2cHAIwxk7ZxILruV1ZWRISZrbXMHMcxM5fLZZiO1eUNlXDOMbMxRkR0zRBRs9m8BePSQMNFWlMxeGRSTIsdN2b4EkoDEXVlJERk5kyUDyYbB5xzmei5AaM6QETOubW1tY2NDWOMXgLAwcHB7u5u+3IyaKQuLy9r4aD/1loROT4+htZGgYi9GwUzl0olGH+4jzoDmlsBgJmdc0SkI3Ec+76fhYVDyCYGAMAYozWfOnBrVcadT6N33oHMltBgELG38rPWjq75lhzQ9DUOzWN3QHPU0tLS5ubm/Px8e/Dk5GR7e3v0zm7sDhhjmHlra2t9fb3rVrlcPjw8VIEb6x+7A/qCFxYWrLXWWs/zAICZPc9bXFwcXf8txUDbdP3XmM4kKm4pjfbt3TJp6PJ9IFM6ZyRlbpqWGUAAQhSA9g/TGTctDgiAaxW2oOdRAGk6ickvIUJ0AMVC4eenT7+6f1+cQwBBrCXJt69enV1fE6L7/81uKhwQgLVS6etHjyCKQCdBBO7d+6ZW+/7sjAZOxeQdUDxEThK21kMEACtikiTVg2M2LC0CYBAFkRABgABMul0ilQPtXhEAtOXtatW1JmsDPecUXXd7NWgQSyt7ij6SlQNaymuK0NYxCIJOgSAI2hW/igVB0GmA7/sq0Kmks9/3EMkYSJJ/BUTQmEKKA4FBEiJiiP569+7358+jMAwbjSgMw2azfn39y94eIXrGzBiDAL/u7TXq9WajEYVhs9GIms2D/f3LiwuPCEQIcf/Zs1q1GoWhaoij6Oz165cvXhhEx2wQ/6hW33z4kABEzBFzLHJZr/92fq4hPoC01cjiw4eaHxAgSZKr9++7BOYePPA8T1qu187PuwS+mJsLgkAXECJWLy6gp4ouFgoiopP4t7VRijOlIQ58GQSGCESiOFbLAACJfN+XDu361eO/NYPo+z50njQSxXHsmNtZcqZQMK24UjtYJOl4xCDOELHI23p9wCT0d8BDtCI/Pn78w5MnEMdABF05offddK1XEegKQsRPlPQV6MI5KBR+qlS+Oz1Vk/qY2tcBFTy9unp5eQnMk6o3HAB63p8fP0Lq2u7uMSgGaDq+4eHAWignJycn5/PmH8GkIx03ON5jAAAAAElFTkSuQmCC"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #000;
+        --surface: #0a0a0a;
+        --ink: #fff;
+        --muted: #a0a0a0;
+        --line: #2b2b2b;
+        --good: #3ddc84;
+        --bad: #ff4d4d;
+        --warn: #ffb020;
+        --track: #262626;
+        --alt: #fff;
+        --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      :root[data-theme="light"],
+      .print-theme {
+        --bg: #fff;
+        --surface: #fff;
+        --ink: #000;
+        --muted: #555;
+        --line: #ddd;
+        --good: #0a7d33;
+        --bad: #c40000;
+        --warn: #8a5a00;
+        --track: #e8e8e8;
+        --alt: #000;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+        padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 18px 64px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 4vw, 2.3rem);
+        font-weight: 800;
+        margin: 0 0 4px;
+        letter-spacing: -0.02em;
+      }
+      h1::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 4px;
+        background: var(--bad);
+        margin-top: 8px;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-weight: 600;
+      }
+      button:hover {
+        border-color: var(--good);
+      }
+      :focus-visible {
+        outline: 2px solid var(--good);
+        outline-offset: 2px;
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 18px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 24px;
+        align-items: center;
+        border-top: 4px solid var(--bad);
+      }
+      .big {
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.05;
+        color: var(--bad);
+        margin: 6px 0;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--bad);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .kpi b {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .kpi span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .bar {
+        height: 12px;
+        background: var(--track);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--good);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        user-select: none;
+      }
+      th[data-k] {
+        cursor: pointer;
+      }
+      .n {
+        text-align: right;
+      }
+      .tag {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 99px;
+        border: 1px solid currentColor;
+      }
+      .t-paid {
+        color: var(--good);
+      }
+      .t-part {
+        color: var(--warn);
+      }
+      .t-out {
+        color: var(--ink);
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: end;
+        margin: 12px 0;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      input[type="number"],
+      select {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 9px;
+        width: 170px;
+      }
+      .res {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 8px 0 14px;
+      }
+      .res > div:not(.flag) {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .res b {
+        display: block;
+        font-size: 1.1rem;
+      }
+      .flag {
+        border-left: 4px solid var(--warn);
+        background: var(--bg);
+        padding: 10px 12px;
+        border-radius: 0 8px 8px 0;
+        margin: 8px 0;
+        font-size: 0.9rem;
+      }
+      .flag.ok {
+        border-color: var(--good);
+      }
+      .flag.bad {
+        border-color: var(--bad);
+      }
+      .neg {
+        color: var(--bad);
+        font-weight: 700;
+      }
+      svg text {
+        fill: var(--muted);
+        font-size: 11px;
+        font-family: var(--sans);
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+      .cal-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0;
+      }
+      .cal-bar h3 {
+        font-size: 1rem;
+        margin: 0;
+      }
+      .cal-bar div {
+        display: flex;
+        gap: 6px;
+      }
+      .cal {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+      .cal-wd,
+      .cal-day {
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .cal-wd {
+        padding: 7px 5px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .cal-day {
+        min-width: 0;
+        min-height: 112px;
+        padding: 6px;
+      }
+      .cal-day.out {
+        background: var(--bg);
+        color: var(--muted);
+        opacity: 0.55;
+      }
+      .cal-day.today .cal-date {
+        color: var(--good);
+        font-weight: 800;
+      }
+      .cal-date {
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+      .cal-items {
+        display: grid;
+        gap: 4px;
+        margin-top: 5px;
+        max-height: 105px;
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+      .cal-items::-webkit-scrollbar {
+        display: none;
+      }
+      .cal-item {
+        background: var(--bg);
+        border-left: 2px solid var(--warn);
+        border-radius: 3px;
+        padding: 3px 4px;
+        font-size: 0.68rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .cal-item span {
+        display: block;
+      }
+      .cal-item .m {
+        color: var(--muted);
+      }
+      .cal-item .a {
+        font-weight: 700;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      @media (max-width: 760px) {
+        .hero,
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .cal-day {
+          min-height: 84px;
+          padding: 4px;
+        }
+        .cal-items {
+          max-height: 76px;
+        }
+        .cal-item {
+          font-size: 0.62rem;
+        }
+      }
+      @media print {
+        button,
+        .controls,
+        .noprint {
+          display: none;
+        }
+        :root {
+          --bg: #fff;
+          --surface: #fff;
+          --ink: #000;
+          --muted: #555;
+          --line: #ddd;
+          --good: #0a7d33;
+          --bad: #c40000;
+          --warn: #8a5a00;
+          --track: #e8e8e8;
+          --alt: #000;
+        }
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+      #installTip {
+        display: none;
+        position: relative;
+        margin-bottom: 18px;
+        padding: 14px 40px 14px 16px;
+        border: 1px solid var(--good);
+        border-radius: 10px;
+        background: var(--surface);
+        font-size: 0.9rem;
+      }
+      #installTip b {
+        color: var(--good);
+      }
+      #installTip button {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        padding: 2px 9px;
+        font-size: 1.1rem;
+        line-height: 1.2;
+      }
+      #installTip svg {
+        width: 1.1em;
+        height: 1.1em;
+        vertical-align: -0.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img
+            src="data:image/png;base64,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"
+            alt="Debt Depth Analysis logo"
+          />
+          <div>
+            <h1 id="title"></h1>
+            <p class="sub" id="asOf"></p>
+          </div>
+        </div>
+        <div class="noprint">
+          <button id="themeBtn" type="button">Toggle theme</button>
+          <button id="printBtn" type="button">Print</button>
+        </div>
+      </header>
+      <div id="installTip" class="noprint" role="note">
+        <b>Install on iPhone:</b> tap the Share button
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9" />
+        </svg>
+        in Safari, then choose <b>Add to Home Screen</b>.
+        <button id="installClose" type="button" aria-label="Dismiss">×</button>
+      </div>
+      <section class="hero">
+        <div>
+          <p class="sub">Known remaining debt</p>
+          <div class="big" id="heroRemaining"></div>
+          <p class="sub" id="heroNote"></p>
+        </div>
+        <div>
+          <p class="sub" style="margin-bottom: 6px">
+            Repaid across debts with a known amount
+          </p>
+          <div class="bar" id="heroBar"></div>
+          <div class="legend" id="heroLegend"></div>
+        </div>
+      </section>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <section>
+          <h2>Known debt burn-down</h2>
+          <p class="sub">
+            Remaining balance of debts with a known amount. Solid: recorded
+            payments. Dashed: scheduled dues, plus the monthly pace on the pace
+            debt. The view covers the latest 12-month window and stops at the
+            projected debt-free date when it falls within that window.
+          </p>
+          <div id="chartBurn"></div>
+        </section>
+        <section>
+          <h2>Payments by month</h2>
+          <p class="sub">Ledger entries plus later payments, latest 12 months.</p>
+          <div id="chartMonths"></div>
+        </section>
+      </div>
+      <section>
+        <h2>All debt accounts</h2>
+        <p class="sub">
+          Tracked total is calculated from recorded payments plus scheduled
+          dues. When a due is paid, move it from dues to payment history. Paid
+          debts are hidden by default.
+        </p>
+        <div class="controls">
+          <label
+            >Debt status<select id="debtStatusFilter">
+              <option value="unpaid">Unpaid or unknown balance</option>
+              <option value="all">All statuses</option>
+              <option value="Outstanding">Outstanding only</option>
+              <option value="Partially paid">Partially paid only</option>
+              <option value="Paid">Paid only</option>
+            </select></label
+          >
+        </div>
+        <div class="scroll"><table id="debtTable"></table></div>
+      </section>
+      <section>
+        <h2>Cash-flow planner</h2>
+        <p class="sub" id="plannerNote"></p>
+        <div class="controls">
+          <label
+            >Cash on hand<input type="number" id="cashInput" step="0.01"
+          /></label>
+        </div>
+        <div class="res" id="plannerRes"></div>
+        <div class="scroll"><table id="plannerTable"></table></div>
+        <hr />
+        <h2>Dues calendar</h2>
+        <p class="sub">
+          Browse scheduled dues by month. These payments are not yet paid.
+        </p>
+        <div id="calendar"></div>
+      </section>
+      <section>
+        <h2>Payment history</h2>
+        <div class="controls">
+          <label>Month<select id="fMonth"></select></label>
+          <label>Debt<select id="fDebt"></select></label>
+          <label
+            >Order<select id="fOrder">
+              <option value="desc">Newest first</option>
+              <option value="asc">Oldest first</option>
+            </select></label
+          >
+        </div>
+        <div class="scroll"><table id="payTable"></table></div>
+        <p class="sub" id="payTotal" style="margin-top: 10px"></p>
+      </section>
+      <section>
+        <h2>Data checks</h2>
+        <div id="checks"></div>
+        <h2 style="margin-top: 16px">Where payments went</h2>
+        <div class="scroll"><table id="alloc"></table></div>
+      </section>
+    </div>
+
+    <script>
+      /* =====================================================================
+         CONFIG: the only part you edit to reuse this dashboard.
+         Dates are YYYY-MM-DD (or YYYY-MM when the day is unknown).
+         ===================================================================== */
+      const CONFIG = {
+        title: "Debt Depth Analysis",
+        locale: "en-PH",
+        currency: "₱",
+        storageKey: "debtAnalysis.v3", // only the settings below are stored in the browser
+        paceDebtId: "hp", // debt projected at a fixed monthly pace once dues run out
+        groupId: "house", // payments tracked separately from debts
+        groupName: "House payments",
+        unlabeledId: "unlabeled",
+        settings: {
+          paceMonthly: 2750,
+          cashOnHand: 4028, // cash in hand at the start of the plan
+          weeklyFloor: 0, // conservative income expected each future week with none logged yet (0 = off)
+          incomeDay: 5, // weekday income usually lands: 0 = Sunday ... 5 = Friday
+          cashAsOf: "2026-11-14", // optional "YYYY-MM-DD" the cash figure was taken; income logged after it is counted
+        },
+        debts: [
+          { id: "hp", name: "Clouie" },
+          { id: "j24", name: "Mama" },
+          { id: "j30", name: "SLoan" },
+          { id: "maya", name: "Maya Credit" },
+          { id: "unlabeled", name: "Unlabeled" },
+          { id: "ssslite", name: "SSSLite" },
+          { id: "tala", name: "Tala" },
+          { id: "creditcard", name: "Credit card" },
+        ],
+        // [date, description, amount, debt id, recurring?]
+        payments: [
+          ["2025-08-29", "SLoan", 524.9, "j30"],
+          ["2025-09-29", "SLoan", 813.06, "j30"],
+          ["2025-10-29", "SLoan", 813.06, "j30"],
+          ["2025-11-29", "SLoan", 813.06, "j30"],
+          ["2025-12-10", "SLoan", 195.14, "j30"],
+          ["2025-12-29", "SLoan", 853.71, "j30"],
+          ["2026-01-10", "SLoan", 195.14, "j30"],
+          ["2026-01-29", "SLoan", 813.06, "j30"],
+          ["2026-02-10", "SLoan", 195.14, "j30"],
+          ["2026-02-15", "SLoan", 697.2, "j30"],
+          ["2026-02-28", "SLoan", 853.71, "j30"],
+          ["2026-03-10", "SLoan", 195.14, "j30"],
+          ["2026-03-15", "SLoan", 1640.5, "j30"],
+          ["2026-03-29", "SLoan", 813.06, "j30"],
+          ["2026-04-10", "SLoan", 195.14, "j30"],
+          ["2026-04-15", "SLoan", 1264.25, "j30"],
+          ["2026-04-29", "SLoan", 813.11, "j30"],
+          ["2026-04-30", "Clouie partial", 1639.67, "hp"],
+          ["2026-05-10", "SLoan", 195.14, "j30"],
+          ["2026-05-14", "Mama", 600, "j24"],
+          ["2026-05-15", "SLoan", 957.09, "j30"],
+          ["2026-05-15", "Payment", 2358.94, "j30"],
+          ["2026-05-30", "Payment", 1260.33, "unlabeled"],
+          ["2026-05-30", "Mama", 2600, "j24"],
+          ["2026-05-30", "Clouie partial", 1639.67, "hp"],
+          ["2026-05-30", "Payment", 5053.43, "j30"],
+          ["2026-06-10", "SLoan", 195.14, "j30"],
+          ["2026-06-11", "Maya Credit", 4533.62, "maya"],
+          ["2026-06-12", "SLoan", 1430.45, "j30"],
+          ["2026-06-12", "SLoan", 957.09, "j30"],
+          ["2026-06-12", "Payment", 390.24, "unlabeled"],
+          ["2026-06-28", "Payment", 14451.6, "maya"],
+          ["2026-06-29", "Payment", 1914.18, "j30"],
+          ["2026-06-30", "Paid early", 5053.43, "j30"],
+          ["2026-06-30", "House payment", 2750, "house", 1],
+          ["2026-06-30", "Clouie payment", 2750, "hp", 1],
+          ["2026-07-10", "SLoan", 195.14, "j30"],
+          ["2026-07-14", "July 14 variable debt", 18700, "maya"],
+          ["2026-07-15", "SLoan", 2198.44, "j30"],
+          ["2026-07-15", "SLoan", 957.09, "j30"],
+          ["2026-07-24", "July 24 debt (partial)", 3000, "j24"],
+          ["2026-07-29", "July 29 debt", 1914.18, "j30"],
+          ["2026-07-30", "July 30 debt", 5053.41, "j30"],
+          ["2026-07-30", "House payment", 2750, "house", 1],
+          ["2026-07-30", "Clouie payment", 2750, "hp", 1],
+          ["2026-08-10", "SLoan", 195.1, "j30"],
+          ["2026-08-14", "August 14 bill", 1059.62, "unlabeled"],
+          ["2026-08-15", "SLoan", 5443.68, "j30"],
+          ["2026-08-30", "House payment", 2750, "house", 1],
+          ["2026-08-30", "Clouie payment", 2750, "hp", 1],
+          ["2026-09-15", "SLoan", 4198.21, "j30"],
+          ["2026-09-30", "House payment", 2750, "house", 1],
+          ["2026-09-30", "Clouie payment", 2750, "hp", 1],
+          ["2026-10-12", "July 24 debt (final)", 4000, "j24"],
+          ["2026-10-15", "Clouie payment", 5600.66, "hp"],
+          ["2026-10-15", "Maya Credit", 5233.66, "maya"],
+          ["2026-10-15", "SLoan", 3761.41, "j30"],
+          ["2026-11-04", "SLoan", 2127.07, "j30"],
+          ["2026-11-04", "Clouie payment", 2750, "hp", 1],
+          ["2026-11-04", "Clouie payment", 5461, "hp"],
+          ["2026-11-04", "House payment", 2750, "house", 1],
+          ["2026-11-04", "SSSLite", 3166.67, "ssslite"],
+          ["2026-11-04", "SLoan", 2342.56, "j30"],
+          ["2026-11-08", "Tala payment", 1878, "tala"],
+          ["2026-11-10", "Maya Credit", 4479.15, "maya"],
+          ["2026-11-14", "SLoan", 1993.05, "j30"],
+          ["2026-11-14", "SSSLite", 3166.67, "ssslite"],
+          ["2026-11-23", "Credit card", 6739.11, "creditcard"],
+          ["2026-12-03", "SSSLite", 3166.67, "ssslite"],
+          ["2026-12-03", "Clouie payment", 1321.33, "hp"],
+          ["2026-12-12", "Credit card (due 12/28/2026)", 2204.5, "creditcard"],
+          ["2026-12-12", "Clouie partial payment", 1428.67, "hp"],
+          ["2026-12-12", "House payment", 2750, "house"],
+          ["2026-12-12", "SLoan (partial)", 1821.33, "j30"],
+          ["2026-12-12", "SLoan", 2931.34, "j30"],
+          ["2026-12-12", "SLoan (remaining balance)", 521.23, "j30"],
+          ["2026-12-12", "SLoan (due 12/27/2026)", 1096.12, "j30"],
+          ["2026-12-12", "SLoan (due 01/04/2027)", 1735.44, "j30"],
+          ["2026-12-12", "SLoan (due 01/04/2027)", 611.26, "j30"],
+          ["2026-12-30", "SSSLite", 3166.67, "ssslite"],
+          ["2026-12-30", "SSSLite", 3166.67, "ssslite"],
+        ],
+        // [date, label, amount, debt id]
+        dues: [
+          ["2026-12-30", "Clouie payment", 2750, "hp"],
+          ["2026-12-30", "House payment", 2750, "house"],
+          ["2027-01-15", "SSSLite", 3166.67, "ssslite"],
+          ["2027-01-15", "SLoan", 1090.96, "j30"],
+          ["2027-01-27", "SLoan", 1617.35, "j30"],
+          ["2027-01-30", "Clouie final payment", 1568.72, "hp"],
+          ["2027-02-15", "SLoan", 838.95, "j30"],
+        ],
+        // [date, label, amount] - income actually received; add a line each week
+        income: [],
+      };
+      /* ============================ HELPERS ============================ */
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const peso = (n) =>
+        (n < 0 ? "−" : "") +
+        CONFIG.currency +
+        Math.abs(n).toLocaleString(CONFIG.locale, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      const pct = (n) => (n * 100).toFixed(1) + "%";
+      const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+      const round2 = (n) => Math.round(n * 100) / 100;
+      const cents = (n) => Math.round(n * 100);
+      const parseDate = (s) => {
+        const [y, m, d] = s.split("-").map(Number);
+        return new Date(y, m - 1, d || 1);
+      };
+      const toISO = (d) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const addDays = (d, n) =>
+        new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const fmt = (d, o) => d.toLocaleDateString("en-US", o);
+      const fShort = (d) =>
+        fmt(d, { month: "short", day: "numeric", year: "numeric" });
+      const fLong = (d) =>
+        fmt(d, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        });
+      const fMonth = (d) => fmt(d, { month: "short", year: "numeric" });
+      const dayLabel = (s) =>
+        s.length === 7
+          ? fmt(parseDate(s), { month: "long", year: "numeric" }) + " (no day)"
+          : fShort(parseDate(s));
+      const byIso = (a, b) => a.iso.localeCompare(b.iso);
+      const startOfDay = (d) =>
+        new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const today = startOfDay(new Date());
+      const table = (head, rows, foot = "") =>
+        `<thead><tr>${head}</tr></thead><tbody>${rows}</tbody>${foot}`;
+      const savedSettings = loadSettings();
+
+      /* ============================== STATE ============================== */
+      const state = {
+        debts: CONFIG.debts.map((d) => ({ ...d, total: 0 })),
+        payments: CONFIG.payments.map(([iso, n, a, debt, r]) => ({
+          iso,
+          n,
+          a,
+          debt,
+          r: !!r,
+        })),
+        dues: CONFIG.dues.map(([iso, n, a, debt]) => ({ iso, n, a, debt })),
+        income: CONFIG.income.map(([iso, n, a]) => ({ iso, n, a })),
+        settings: {
+          ...CONFIG.settings,
+          ...(savedSettings.cashAsOf === CONFIG.settings.cashAsOf
+            ? savedSettings
+            : {}),
+        },
+      };
+      function loadSettings() {
+        try {
+          return JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveSettings() {
+        try {
+          localStorage.setItem(
+            CONFIG.storageKey,
+            JSON.stringify({
+              cashOnHand: state.settings.cashOnHand,
+              cashAsOf: state.settings.cashAsOf,
+            }),
+          );
+        } catch (e) {}
+      }
+      // Payments pointing at an unknown debt are shown as unlabeled.
+      state.payments.forEach((p) => {
+        if (
+          p.debt !== CONFIG.groupId &&
+          !state.debts.some((d) => d.id === p.debt)
+        )
+          p.debt = CONFIG.unlabeledId;
+      });
+
+      const isLabeled = (id) =>
+        id === CONFIG.groupId || state.debts.some((d) => d.id === id);
+      const paidOf = (id) =>
+        round2(
+          sum(
+            state.payments.filter((p) => p.debt === id),
+            (p) => p.a,
+          ),
+        );
+      const duesOf = (id) =>
+        round2(
+          sum(
+            state.dues.filter((d) => d.debt === id),
+            (d) => d.a,
+          ),
+        );
+      const refreshDebtTotals = () =>
+        state.debts.forEach((d) => {
+          d.total = round2(paidOf(d.id) + duesOf(d.id));
+        });
+      const remainingOf = (d) => round2(d.total - paidOf(d.id));
+      const groupName = (id) =>
+        id === CONFIG.groupId
+          ? CONFIG.groupName
+          : (state.debts.find((d) => d.id === id) || {}).name || "Unlabeled";
+      const debtLabel = (id) => (isLabeled(id) ? groupName(id) : "Unlabeled");
+      const debtOptions = (all) =>
+        (all ? `<option value="all">All debts</option>` : "") +
+        state.debts
+          .map((d) => `<option value="${d.id}">${esc(d.name)}</option>`)
+          .join("") +
+        `<option value="${CONFIG.groupId}">${esc(CONFIG.groupName)}</option>`;
+      const planStart = () => today;
+
+      /* ========================== CALCULATIONS ========================== */
+      // Projects scheduled dues against cash on hand plus income, week by week.
+      // Confirmed = logged income only. Conservative = confirmed plus the weekly floor for future weeks with no income logged.
+      function planCashFlow() {
+        const start = planStart(),
+          s = state.settings,
+          floor = Math.max(0, +s.weeklyFloor || 0),
+          incDay = +s.incomeDay;
+        const clamp = (iso) => {
+          const d = parseDate(iso);
+          return d < start ? start : d;
+        };
+        const weekOf = (d) => addDays(d, -((d.getDay() + 6) % 7)); // Monday
+        const wk = (d) => toISO(weekOf(d));
+        const cash0 = round2(+s.cashOnHand || 0);
+        const out = {
+          rows: [],
+          bal: cash0,
+          balConf: cash0,
+          low: { v: cash0, d: start },
+          lowConf: { v: cash0, d: start },
+          firstNeg: cash0 < 0 ? start : null,
+          firstNegConf: cash0 < 0 ? start : null,
+          totalDue: 0,
+          totalIncome: 0,
+          setAside: 0,
+          floor,
+        };
+        const events = [];
+        state.dues.forEach((d) =>
+          events.push({ date: clamp(d.iso), kind: "due", a: d.a }),
+        );
+        if (!events.length) return out;
+        const logged = state.income.filter((i) =>
+          s.cashAsOf ? i.iso > s.cashAsOf : parseDate(i.iso) >= start,
+        );
+        logged.forEach((i) =>
+          events.push({ date: clamp(i.iso), kind: "income", a: i.a }),
+        );
+        const last = events.reduce((m, e) => (e.date > m ? e.date : m), start);
+        const loggedWeeks = new Set(logged.map((i) => wk(clamp(i.iso))));
+        if (floor > 0)
+          for (let d = start; d <= last; d = addDays(d, 1))
+            if (d.getDay() === incDay && !loggedWeeks.has(wk(d)))
+              events.push({ date: d, kind: "proj", a: floor });
+        // Income lands before dues on the same day.
+        events.sort(
+          (a, b) => a.date - b.date || (a.kind === "due") - (b.kind === "due"),
+        );
+        const countDays = (from, to) => {
+          let n = 0;
+          for (let d = from; d <= to; d = addDays(d, 1))
+            if (d.getDay() === incDay) n++;
+          return n;
+        };
+        let conf = cash0,
+          cons = cash0,
+          setAside = 0;
+        const weeks = new Map();
+        events.forEach((e) => {
+          const key = wk(e.date);
+          if (!weeks.has(key))
+            weeks.set(key, {
+              start: weekOf(e.date),
+              end: addDays(weekOf(e.date), 6),
+              income: 0,
+              proj: 0,
+              due: 0,
+            });
+          const r = weeks.get(key);
+          if (e.kind === "due") {
+            conf = round2(conf - e.a);
+            cons = round2(cons - e.a);
+            r.due = round2(r.due + e.a);
+            out.totalDue = round2(out.totalDue + e.a);
+            // What still has to come in per week to cover every due up to this date, using confirmed income only.
+            const weeksLeft = Math.max(1, countDays(start, e.date));
+            setAside = Math.max(setAside, Math.max(0, -conf) / weeksLeft);
+          } else if (e.kind === "income") {
+            conf = round2(conf + e.a);
+            cons = round2(cons + e.a);
+            r.income = round2(r.income + e.a);
+            out.totalIncome = round2(out.totalIncome + e.a);
+          } else {
+            cons = round2(cons + e.a);
+            r.proj = round2(r.proj + e.a);
+          }
+          r.conf = conf;
+          r.cons = cons;
+          if (cons < out.low.v) out.low = { v: cons, d: e.date };
+          if (conf < out.lowConf.v) out.lowConf = { v: conf, d: e.date };
+          if (cons < 0 && !out.firstNeg) out.firstNeg = e.date;
+          if (conf < 0 && !out.firstNegConf) out.firstNegConf = e.date;
+        });
+        // One row per week from the first event to the last, carrying balances through quiet weeks.
+        let prev = { conf: cash0, cons: cash0 };
+        const lastWeek = weekOf(events[events.length - 1].date);
+        for (let w = weekOf(events[0].date); w <= lastWeek; w = addDays(w, 7)) {
+          const r = weeks.get(toISO(w)) || {
+            start: w,
+            end: addDays(w, 6),
+            income: 0,
+            proj: 0,
+            due: 0,
+            conf: prev.conf,
+            cons: prev.cons,
+          };
+          out.rows.push(r);
+          prev = r;
+        }
+        Object.assign(out, {
+          bal: cons,
+          balConf: conf,
+          setAside: round2(setAside),
+        });
+        return out;
+      }
+
+      // Applies scheduled dues (clamped to `from`), then the monthly pace for the pace debt, until the debt is cleared.
+      function projectDebt(debt, from) {
+        let rem = remainingOf(debt);
+        if (rem == null) return { events: [], payoff: null, done: false };
+        if (rem <= 0) return { events: [], payoff: null, done: true };
+        const events = [];
+        let last = null;
+        const take = (d, amt) => {
+          const a = Math.min(rem, amt);
+          rem = round2(rem - a);
+          last = d;
+          events.push({ d, a, bal: rem });
+        };
+        state.dues
+          .filter((x) => x.debt === debt.id)
+          .sort(byIso)
+          .forEach((x) => {
+            const when = parseDate(x.iso);
+            if (rem > 0) take(when < from ? from : when, x.a);
+          });
+        const pace =
+          debt.id === CONFIG.paceDebtId ? +state.settings.paceMonthly || 0 : 0;
+        const base = last || from;
+        for (let m = 1; rem > 0 && pace > 0 && m <= 240; m++) {
+          const dim = new Date(
+            base.getFullYear(),
+            base.getMonth() + m + 1,
+            0,
+          ).getDate();
+          take(
+            new Date(
+              base.getFullYear(),
+              base.getMonth() + m,
+              Math.min(30, dim),
+            ),
+            pace,
+          );
+        }
+        return { events, payoff: rem <= 0 ? last : null, done: false };
+      }
+
+      // Remaining known debt over time: a recorded series, and a projection that starts at the last recorded point.
+      function burnDownSeries() {
+        const known = state.debts,
+          ids = new Set(known.map((d) => d.id));
+        const windowStart = new Date(
+          today.getFullYear(),
+          today.getMonth() - 11,
+          1,
+        );
+        const twelveMonthEnd = new Date(
+          today.getFullYear(),
+          today.getMonth() + 12,
+          0,
+        );
+        const hist = state.payments
+          .filter((p) => ids.has(p.debt) && p.iso.length === 10)
+          .filter((p) => parseDate(p.iso) >= windowStart)
+          .sort(byIso);
+        const current = round2(sum(known, remainingOf));
+        const paymentsAfterStart = sum(
+          state.payments.filter(
+            (p) =>
+              ids.has(p.debt) &&
+              p.iso.length === 10 &&
+              parseDate(p.iso) >= windowStart &&
+              parseDate(p.iso) <= today,
+          ),
+          (p) => p.a,
+        );
+        let bal = round2(current + paymentsAfterStart);
+        const recorded = [{ d: windowStart, bal }];
+        hist.forEach((p) => {
+          if (parseDate(p.iso) > today) return;
+          bal = round2(bal - p.a);
+          recorded.push({ d: parseDate(p.iso), bal });
+        });
+        if (recorded[recorded.length - 1].d < today)
+          recorded.push({ d: today, bal: current });
+
+        const events = known
+          .flatMap((d) => projectDebt(d, today).events)
+          .sort((a, b) => a.d - b.d);
+        let run = current;
+        const projected = [
+          { d: today, bal: current },
+        ];
+        const active = known
+          .filter((d) => remainingOf(d) > 0)
+          .map((d) => projectDebt(d, today));
+        const payoffCandidates = active
+          .map((p) => p.payoff)
+          .filter((d) => d);
+        const projectedDebtFree = payoffCandidates.length
+          ? payoffCandidates.reduce((latest, d) =>
+              !latest || d > latest ? d : latest,
+            )
+          : null;
+        const end = projectedDebtFree && projectedDebtFree <= twelveMonthEnd
+          ? projectedDebtFree
+          : twelveMonthEnd;
+
+        const eventsByDate = [...events];
+        let eventIndex = 0;
+        for (
+          let month = new Date(today.getFullYear(), today.getMonth(), 1);
+          month <= end;
+          month = new Date(month.getFullYear(), month.getMonth() + 1, 1)
+        ) {
+          const monthEnd = new Date(month.getFullYear(), month.getMonth() + 1, 0);
+          while (
+            eventIndex < eventsByDate.length &&
+            eventsByDate[eventIndex].d <= monthEnd
+          ) {
+            run = round2(run - eventsByDate[eventIndex].a);
+            eventIndex++;
+          }
+          const pointDate =
+            monthEnd > end ? end : monthEnd;
+          if (pointDate >= today)
+            projected.push({ d: pointDate, bal: run });
+        }
+        return { recorded, projected, end };
+      }
+
+      /* ============================== RENDER ============================== */
+      let sortKey = "remaining",
+        sortDir = -1,
+        calendarMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+      function render() {
+        refreshDebtTotals();
+        const known = state.debts;
+        const total = sum(known, (d) => d.total),
+          paid = sum(known, (d) => paidOf(d.id)),
+          remaining = round2(sum(known, remainingOf));
+        const debtPayments = state.payments.filter(
+          (p) => p.debt !== CONFIG.groupId,
+        );
+        const dated = state.payments
+          .filter((p) => p.iso.length === 10)
+          .map((p) => p.iso)
+          .sort();
+        $("asOf").textContent =
+          `Records through ${dated.length ? fShort(parseDate(dated[dated.length - 1])) : "—"} · Figures are calculated live from the data in this file`;
+
+        $("heroRemaining").textContent = peso(remaining);
+        $("heroNote").textContent = "Excludes any debts not yet recorded.";
+        const share = total ? paid / total : 0;
+        $("heroBar").innerHTML = `<i style="width:${share * 100}%"></i>`;
+        $("heroLegend").innerHTML =
+          `<span><i style="background:var(--good)"></i>Repaid ${pct(share)} of ${peso(total)}</span><span><i style="background:var(--track)"></i>Remaining ${pct(1 - share)}</span>`;
+
+        const start = planStart(),
+          plan = planCashFlow();
+        const upcoming = state.dues
+          .filter((d) => parseDate(d.iso) >= start)
+          .sort(byIso);
+        const next = upcoming[0],
+          in30 = upcoming.filter((d) => parseDate(d.iso) <= addDays(start, 30));
+        const active = state.debts
+          .filter((d) => remainingOf(d) > 0)
+          .map((d) => projectDebt(d, start));
+        const scheduled = active.every((p) => p.payoff);
+        const debtFree = scheduled
+          ? active.reduce((l, p) => (!l || p.payoff > l ? p.payoff : l), null)
+          : null;
+        const kpis = [
+          [
+            "Debt payments",
+            peso(round2(sum(debtPayments, (p) => p.a))),
+            `${debtPayments.length} entries · excludes ${CONFIG.groupName}`,
+          ],
+          [
+            "Next due",
+            next ? peso(next.a) : "None",
+            next
+              ? `${esc(next.n)} · ${fShort(parseDate(next.iso))} (in ${Math.round((parseDate(next.iso) - start) / 864e5)} days)`
+              : "No upcoming dues",
+          ],
+          [
+            "Dues in next 30 days",
+            peso(round2(sum(in30, (d) => d.a))),
+            `${in30.length} dues`,
+          ],
+          [
+            "Projected debt-free date",
+            scheduled
+              ? debtFree
+                ? fShort(debtFree)
+                : "Already debt-free"
+              : "Not scheduled",
+            "Based on scheduled dues and the monthly pace",
+          ],
+          [
+            "Lowest projected balance",
+            `<span class="${plan.low.v < 0 ? "neg" : ""}">${peso(plan.low.v)}</span>`,
+            plan.rows.length
+              ? "on " + fShort(plan.low.d)
+              : "Add dues to project",
+          ],
+        ];
+        $("kpis").innerHTML = kpis
+          .map(
+            ([label, value, note]) =>
+              `<div class="kpi"><span>${label}</span><b>${value}</b><span>${note}</span></div>`,
+          )
+          .join("");
+
+        renderBurnDown();
+        renderMonths();
+        renderDebts();
+        renderPlanner(plan);
+        renderPayments();
+        renderChecks();
+      }
+
+      function renderDebts() {
+        const status = $("debtStatusFilter").value,
+          start = planStart();
+        let rows = state.debts.map((d) => {
+          const paid = paidOf(d.id),
+            rem = remainingOf(d);
+          return {
+            ...d,
+            paid,
+            remaining: rem,
+            share: d.total ? paid / d.total : 0,
+            o: d.total,
+            status:
+              rem <= 0.005
+                ? "Paid"
+                : paid > 0
+                  ? "Partially paid"
+                  : "Outstanding",
+          };
+        });
+        if (status === "unpaid") rows = rows.filter((d) => d.status !== "Paid");
+        else if (status !== "all")
+          rows = rows.filter((d) => d.status === status);
+        const key = sortKey === "total" ? "o" : sortKey;
+        rows.sort(
+          (a, b) =>
+            (typeof a[key] === "string"
+              ? a[key].localeCompare(b[key])
+              : a[key] - b[key]) * sortDir,
+        );
+
+        const cols = [
+          ["name", "Debt"],
+          ["total", "Tracked total", 1],
+          ["paid", "Paid", 1],
+          ["remaining", "Remaining", 1],
+          ["share", "Progress"],
+          ["status", "Status"],
+          ["payoff", "Projected payoff"],
+        ];
+        const head = cols
+          .map(([k, label, num]) =>
+            k === "payoff"
+              ? `<th>${label}</th>`
+              : `<th data-k="${k}" class="${num ? "n" : ""}" tabindex="0" aria-sort="${sortKey === k ? (sortDir > 0 ? "ascending" : "descending") : "none"}">${label}${sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`,
+          )
+          .join("");
+        const tag = (s) =>
+          `<span class="tag ${{ Paid: "t-paid", "Partially paid": "t-part" }[s] || "t-out"}">${s}</span>`;
+        const body = rows
+          .map((d) => {
+            const payoff =
+              d.status === "Paid"
+                ? "Paid"
+                : ((p) => (p ? fShort(p) : "Not scheduled"))(
+                    projectDebt(d, start).payoff,
+                  );
+            return (
+              `<tr><td>${esc(d.name)}</td><td class="n">${peso(d.total)}</td><td class="n">${peso(d.paid)}</td><td class="n">${peso(d.remaining)}</td>` +
+              `<td style="min-width:130px"><div class="bar"><i style="width:${Math.min(100, d.share * 100)}%"></i></div></td><td>${tag(d.status)}</td><td>${payoff}</td></tr>`
+            );
+          })
+          .join("");
+        const debtPayments = state.payments.filter(
+            (p) => p.debt !== CONFIG.groupId,
+          ),
+          total = round2(sum(debtPayments, (p) => p.a));
+        const matches =
+          Math.abs(total - round2(sum(state.debts, (d) => paidOf(d.id)))) <
+          0.005;
+        $("debtTable").innerHTML = table(
+          head,
+          body,
+          `<tfoot><tr><td><b>Debt payments</b></td><td></td><td class="n"><b>${peso(total)}</b></td><td></td><td colspan="3" class="${matches ? "t-paid" : "t-part"}">${matches ? "Matches" : "Does not match"} debt accounts (${debtPayments.length} entries)</td></tr></tfoot>`,
+        );
+        document.querySelectorAll("#debtTable th[data-k]").forEach((th) => {
+          const sort = () => {
+            const k = th.dataset.k;
+            sortDir = sortKey === k ? -sortDir : -1;
+            sortKey = k;
+            renderDebts();
+          };
+          th.onclick = sort;
+          th.onkeydown = (e) => {
+            if (e.key === "Enter") sort();
+          };
+        });
+      }
+
+      /* ============================== CHARTS ============================== */
+      const stepPath = (pts, X, Y) =>
+        pts
+          .map((p, i) =>
+            i
+              ? `H${X(p.d).toFixed(1)}V${Y(p.bal).toFixed(1)}`
+              : `M${X(p.d).toFixed(1)},${Y(p.bal).toFixed(1)}`,
+          )
+          .join("");
+      const legend = (items) =>
+        `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+
+      function renderBurnDown() {
+        const { recorded, projected, end } = burnDownSeries();
+        const all = [...recorded, ...projected];
+        const w = 480,
+          h = 250,
+          L = 52,
+          R = 14,
+          T = 14,
+          B = 30;
+        const x0 = new Date(today.getFullYear(), today.getMonth() - 11, 1);
+        const x1 = end;
+        const top = Math.max(
+          1000,
+          Math.ceil(Math.max(...all.map((p) => p.bal)) / 10000) * 10000,
+        );
+        const X = (d) =>
+            L + (x1 === x0 ? 0 : (+d - x0) / (x1 - x0)) * (w - L - R),
+          Y = (v) => T + (1 - v / top) * (h - T - B);
+        let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Known remaining debt over time">`;
+        for (let i = 0; i <= 4; i++) {
+          const v = (top * i) / 4;
+          s += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${CONFIG.currency}${Math.round(v / 1000)}k</text>`;
+        }
+        const months = [],
+          first = new Date(x0),
+          cursor = new Date(first.getFullYear(), first.getMonth() + 1, 1);
+        for (; +cursor <= x1; cursor.setMonth(cursor.getMonth() + 1))
+          months.push(new Date(cursor));
+        const stride = Math.ceil(months.length / 6) || 1;
+        months
+          .filter((_, i) => i % stride === 0)
+          .forEach((m) => {
+            s += `<line x1="${X(m)}" x2="${X(m)}" y1="${Y(0)}" y2="${Y(0) + 4}" stroke="var(--muted)"/><text x="${X(m)}" y="${h - 10}" text-anchor="middle">${fmt(m, { month: "short", year: "2-digit" })}</text>`;
+          });
+        s += `<path d="${stepPath(recorded, X, Y)}" fill="none" stroke="var(--good)" stroke-width="2.5"/>`;
+        if (projected.length > 1)
+          s += `<path d="${stepPath(projected, X, Y)}" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+        if (today >= x0 && +today <= x1)
+          s += `<line x1="${X(today)}" x2="${X(today)}" y1="${T}" y2="${Y(0)}" stroke="var(--muted)" stroke-dasharray="2 4"/><text x="${X(today) + 4}" y="${T + 8}">Today</text>`;
+        $("chartBurn").innerHTML =
+          s +
+          `</svg>` +
+          legend([
+            ["var(--good)", "Recorded payments"],
+            ["var(--warn)", "Projected dues + monthly pace"],
+          ]);
+      }
+
+      function renderMonths() {
+        const monthKey = (d) =>
+          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        const startMonth = new Date(
+          today.getFullYear(),
+          today.getMonth() - 11,
+          1,
+        );
+        const keys = [];
+        for (
+          let month = new Date(startMonth);
+          month <= today;
+          month = new Date(month.getFullYear(), month.getMonth() + 1, 1)
+        )
+          keys.push(monthKey(month));
+        const totals = keys.map((k) => {
+          const total = sum(
+            state.payments.filter((p) => p.iso.startsWith(k)),
+            (p) => p.a,
+          );
+          return { k, total };
+        });
+        const max = Math.max(1, ...totals.map((t) => t.total));
+        const w = 480,
+          h = 250,
+          base = h - 28,
+          top = 22,
+          bw = Math.min(44, (w - 20) / (totals.length * 1.5)),
+          gap = (w - bw * totals.length) / (totals.length + 1);
+        let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Payments by month, last 12 months">`;
+        totals.forEach((t, i) => {
+          const x = gap + i * (bw + gap),
+            barHeight = (t.total / max) * (base - top);
+          s +=
+            `<rect x="${x}" y="${base - barHeight}" width="${bw}" height="${barHeight}" fill="var(--good)" rx="2"/>` +
+            `<text x="${x + bw / 2}" y="${base + 16}" text-anchor="middle">${fmt(parseDate(t.k + "-01"), { month: "short" })}</text><text x="${x + bw / 2}" y="${base - barHeight - 4}" text-anchor="middle">${Math.round(t.total / 100) / 10}k</text>`;
+        });
+        $("chartMonths").innerHTML = s + `</svg>`;
+      }
+
+      /* ====================== PLANNER, CALENDAR, HISTORY ====================== */
+      function renderPlanner(plan) {
+        const s = state.settings,
+          floor = plan.floor,
+          dayName = fmt(addDays(new Date(2024, 0, 7), +s.incomeDay || 0), {
+            weekday: "long",
+          });
+        $("plannerNote").textContent =
+          "Starts with your cash on hand, adds income you have logged, and subtracts scheduled dues. " +
+          (floor > 0
+            ? `Confirmed counts only logged income. Conservative also adds ${peso(floor)} for each future ${dayName} with no income logged yet. `
+            : "Set weeklyFloor in the file to add expected income for future weeks. ") +
+          "Overdue dues are counted against the starting balance." +
+          (s.cashAsOf
+            ? ` Cash on hand as of ${fShort(parseDate(s.cashAsOf))}.`
+            : "");
+        renderCalendar([...state.dues].sort(byIso));
+        const stat = (label, value, cls = "") =>
+          `<div><span class="sub">${label}</span><b class="${cls}">${value}</b></div>`;
+        const view = floor > 0 ? "conservative" : "confirmed";
+        let note = "";
+        if (plan.rows.length) {
+          note = plan.firstNeg
+            ? `<div class="flag bad" style="grid-column:1/-1">On the ${view} view, cash first falls below zero on ${fShort(plan.firstNeg)}. The lowest point is ${peso(plan.low.v)} on ${fShort(plan.low.d)}, so you would need ${peso(Math.max(0, -plan.low.v))} more to cover all listed dues.</div>`
+            : `<div class="flag ok" style="grid-column:1/-1">Balance stays at or above zero through the last due (${view} view).</div>`;
+          if (floor > 0 && plan.firstNegConf && !plan.firstNeg)
+            note += `<div class="flag" style="grid-column:1/-1">On logged income alone, cash first falls below zero on ${fShort(plan.firstNegConf)}. The plan depends on future weeks coming in at the floor.</div>`;
+        }
+        const neg = (v) => (v < 0 ? "neg" : "");
+        $("plannerRes").innerHTML =
+          stat("Weeks shown", plan.rows.length) +
+          stat("Total dues", peso(plan.totalDue)) +
+          stat("Income logged", peso(plan.totalIncome)) +
+          stat(
+            floor > 0 ? "Lowest balance (conservative)" : "Lowest balance",
+            peso(plan.low.v),
+            neg(plan.low.v),
+          ) +
+          (floor > 0
+            ? stat(
+                "Lowest balance (confirmed)",
+                peso(plan.lowConf.v),
+                neg(plan.lowConf.v),
+              )
+            : "") +
+          stat("Balance after last due", peso(plan.bal), neg(plan.bal)) +
+          stat("Set aside per week", peso(plan.setAside)) +
+          note;
+        const wkLabel = (r) => {
+          const o = { month: "short", day: "numeric" };
+          return `${fmt(r.start, o)} – ${fmt(r.end, o)}`;
+        };
+        const dash = (v) => (v ? peso(v) : "–");
+        const head =
+          `<th>Week</th><th class="n">Income logged</th>` +
+          (floor > 0 ? `<th class="n">Floor income</th>` : "") +
+          `<th class="n">Dues</th>` +
+          (floor > 0
+            ? `<th class="n">Confirmed after</th><th class="n">Conservative after</th>`
+            : `<th class="n">Cash after</th>`);
+        $("plannerTable").innerHTML = table(
+          head,
+          plan.rows
+            .map(
+              (r) =>
+                `<tr><td>${wkLabel(r)}</td><td class="n">${dash(r.income)}</td>` +
+                (floor > 0 ? `<td class="n">${dash(r.proj)}</td>` : "") +
+                `<td class="n">${dash(r.due)}</td>` +
+                (floor > 0
+                  ? `<td class="n ${neg(r.conf)}">${peso(r.conf)}</td><td class="n ${neg(r.cons)}">${peso(r.cons)}</td>`
+                  : `<td class="n ${neg(r.cons)}">${peso(r.cons)}</td>`) +
+                `</tr>`,
+            )
+            .join(""),
+        );
+      }
+
+      function renderCalendar(dues) {
+        const first = calendarMonth,
+          key = toISO(first).slice(0, 7);
+        const monthDues = dues.filter(
+          (d) => d.iso.length === 10 && d.iso.startsWith(key),
+        );
+        const undated = dues.filter((d) => d.iso === key);
+        const offset = first.getDay(),
+          days = new Date(
+            first.getFullYear(),
+            first.getMonth() + 1,
+            0,
+          ).getDate();
+        const label = (d) =>
+          `${esc(d.n)} — ${esc(debtLabel(d.debt))}: ${peso(d.a)}`;
+        let cells = "";
+        for (let i = 0; i < Math.ceil((offset + days) / 7) * 7; i++) {
+          const date = new Date(
+              first.getFullYear(),
+              first.getMonth(),
+              i - offset + 1,
+            ),
+            iso = toISO(date);
+          const items = monthDues.filter((d) => d.iso === iso);
+          const aria =
+            fmt(date, {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            }) +
+            (items.length
+              ? `, ${items.length} dues totaling ${peso(round2(sum(items, (d) => d.a)))}`
+              : "");
+          cells +=
+            `<div class="cal-day${date.getMonth() === first.getMonth() ? "" : " out"}${iso === toISO(today) ? " today" : ""}" role="gridcell" aria-label="${esc(aria)}"><div class="cal-date">${date.getDate()}</div><div class="cal-items">` +
+            items
+              .map(
+                (d) =>
+                  `<div class="cal-item" title="${label(d)}"><span><b>${esc(d.n)}</b></span><span class="m">${esc(debtLabel(d.debt))}</span><span class="a">${peso(d.a)}</span></div>`,
+              )
+              .join("") +
+            `</div></div>`;
+        }
+        const total = round2(sum([...monthDues, ...undated], (d) => d.a)),
+          name = fmt(first, { month: "long", year: "numeric" });
+        $("calendar").innerHTML =
+          `<div class="cal-bar"><div><button id="calPrev" type="button" aria-label="Previous month">‹</button><button id="calToday" type="button">Today</button></div><h3>${name}</h3><div><button id="calNext" type="button" aria-label="Next month">›</button></div></div>` +
+          `<p class="sub" style="margin:8px 0">${monthDues.length + undated.length} dues · ${peso(total)}${undated.length ? " (includes dues without a specific day)" : ""}</p>` +
+          `<div class="cal" role="grid" aria-label="Dues for ${name}">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<div class="cal-wd" role="columnheader">${d}</div>`).join("")}${cells}</div>` +
+          (undated.length
+            ? `<div style="margin-top:14px"><b>No specific day</b><ul>${undated.map((d) => `<li>${label(d)}</li>`).join("")}</ul></div>`
+            : "") +
+          (monthDues.length || undated.length
+            ? ""
+            : `<p class="sub">No dues scheduled this month.</p>`);
+        const go = (m) => () => {
+          calendarMonth = m();
+          renderCalendar(dues);
+        };
+        $("calPrev").onclick = go(
+          () => new Date(first.getFullYear(), first.getMonth() - 1, 1),
+        );
+        $("calNext").onclick = go(
+          () => new Date(first.getFullYear(), first.getMonth() + 1, 1),
+        );
+        $("calToday").onclick = go(
+          () => new Date(today.getFullYear(), today.getMonth(), 1),
+        );
+      }
+
+      function renderPayments() {
+        const f = {
+          m: $("fMonth").value,
+          d: $("fDebt").value,
+          o: $("fOrder").value,
+        };
+        const rows = state.payments
+          .filter(
+            (p) =>
+              (f.m === "all" || p.iso.startsWith(f.m)) &&
+              (f.d === "all" ||
+                (f.d === "unlabeled" ? !isLabeled(p.debt) : p.debt === f.d)),
+          )
+          .sort((a, b) => byIso(a, b) * (f.o === "asc" ? 1 : -1));
+        $("payTable").innerHTML = table(
+          `<th>Date</th><th>Debt</th><th class="n">Amount</th>`,
+          rows
+            .map(
+              (p) =>
+                `<tr><td>${dayLabel(p.iso)}</td><td>${esc(debtLabel(p.debt))}</td><td class="n">${peso(p.a)}</td></tr>`,
+            )
+            .join(""),
+        );
+        $("payTotal").textContent =
+          `${rows.length} entries · ${peso(sum(rows, (p) => p.a))}`;
+      }
+
+      function renderChecks() {
+        const flags = [];
+        const list = (ds) =>
+          ds
+            .map(
+              (d) => `${esc(d.n)} — ${fShort(parseDate(d.iso))}: ${peso(d.a)}`,
+            )
+            .join("; ");
+        const overdue = state.dues
+          .filter((d) => parseDate(d.iso) < today)
+          .sort(byIso);
+        const soon = state.dues
+          .filter((d) => {
+            const x = parseDate(d.iso);
+            return x >= today && x <= addDays(today, 7);
+          })
+          .sort(byIso);
+        if (overdue.length)
+          flags.push(
+            `<div class="flag bad"><b>Overdue dues.</b> ${list(overdue)}</div>`,
+          );
+        if (soon.length)
+          flags.push(
+            `<div class="flag"><b>Due within 7 days.</b> ${list(soon)}</div>`,
+          );
+        const recurring = state.payments.filter((p) => p.r);
+        if (recurring.length) {
+          const months = [
+            ...new Set(recurring.map((p) => p.iso.slice(0, 7))),
+          ].sort();
+          flags.push(
+            `<div class="flag ok"><b>Recurring payments.</b> Recorded in ${months.length} months (${fmt(parseDate(months[0] + "-01"), { month: "short" })} to ${fMonth(parseDate(months[months.length - 1] + "-01"))}): ${recurring.length} entries, ${peso(sum(recurring, (p) => p.a))}.</div>`,
+          );
+        }
+        const undated = state.payments.filter((p) => p.iso.length === 7);
+        if (undated.length)
+          flags.push(
+            `<div class="flag"><b>Undated payments.</b> ${undated.length} payments (${peso(sum(undated, (p) => p.a))}) have no day, which limits timeline accuracy.</div>`,
+          );
+        $("checks").innerHTML = flags.join("");
+
+        const total = sum(state.payments, (p) => p.a) || 1;
+        const groups = [...state.debts.map((d) => d.id), CONFIG.groupId]
+          .map((id) => ({
+            id,
+            n: state.payments.filter((p) => p.debt === id).length,
+            a: paidOf(id),
+          }))
+          .filter((g) => g.n);
+        $("alloc").innerHTML = table(
+          `<th>Group</th><th class="n">Payments</th><th class="n">Amount</th><th class="n">Share</th>`,
+          groups
+            .map(
+              (g) =>
+                `<tr><td>${esc(groupName(g.id))}</td><td class="n">${g.n}</td><td class="n">${peso(g.a)}</td><td class="n">${pct(g.a / total)}</td></tr>`,
+            )
+            .join(""),
+        );
+      }
+
+      /* ============================ EVENTS + INIT ============================ */
+      function rebuildMonthFilter() {
+        const monthKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`,
+          current = $("fMonth").value,
+          keys = [
+            ...new Set([
+              monthKey,
+              ...state.payments.map((p) => p.iso.slice(0, 7)),
+            ]),
+          ].sort();
+        $("fMonth").innerHTML =
+          `<option value="all">All months</option>` +
+          keys
+            .map(
+              (k) =>
+                `<option value="${k}">${fMonth(parseDate(k + "-01"))}</option>`,
+            )
+            .join("");
+        $("fMonth").value = keys.includes(current) ? current : monthKey;
+      }
+      ["fMonth", "fDebt", "fOrder"].forEach(
+        (id) => ($(id).onchange = renderPayments),
+      );
+      $("debtStatusFilter").onchange = renderDebts;
+      $("cashInput").oninput = (e) => {
+        state.settings.cashOnHand = parseFloat(e.target.value) || 0;
+        saveSettings();
+        render();
+      };
+      $("printBtn").onclick = () => window.print();
+      $("themeBtn").onclick = () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        try {
+          localStorage.setItem(
+            CONFIG.storageKey + ".theme",
+            root.dataset.theme,
+          );
+        } catch (e) {}
+      };
+      try {
+        const t = localStorage.getItem(CONFIG.storageKey + ".theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+
+      document.title = CONFIG.title;
+      $("title").textContent = CONFIG.title;
+      $("cashInput").value = state.settings.cashOnHand;
+      $("fDebt").innerHTML = debtOptions(true);
+      rebuildMonthFilter();
+      render();
+      /* iPhone "Add to Home Screen" hint */
+      (function () {
+        try {
+          const ua = navigator.userAgent;
+          const ios = /iPhone|iPad|iPod/.test(ua);
+          const standalone =
+            window.navigator.standalone === true ||
+            matchMedia("(display-mode: standalone)").matches;
+          let dismissed = false;
+          try {
+            dismissed = localStorage.getItem("installTipDismissed") === "1";
+          } catch (e) {}
+          const tip = document.getElementById("installTip");
+          if (ios && !standalone && !dismissed && tip)
+            tip.style.display = "block";
+          const c = document.getElementById("installClose");
+          if (c)
+            c.addEventListener("click", function () {
+              tip.style.display = "none";
+              try {
+                localStorage.setItem("installTipDismissed", "1");
+              } catch (e) {}
+            });
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
